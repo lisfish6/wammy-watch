@@ -123,33 +123,36 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 .scale{margin:6px 0 0}
 .lineups{display:grid;gap:4px}.lineups details{border-bottom:1px solid var(--line)}
 @media(prefers-reduced-motion:no-preference){.tube i{animation:fill 1.4s cubic-bezier(.2,.7,.2,1) both}@keyframes fill{from{height:0}}}
-.scene{position:relative;background:linear-gradient(#07050b,#1a0d26 55%,#2a1240);color:#130e18;border-radius:18px;overflow:hidden;border:4px solid #0b090e}
-.mist{position:absolute;left:-30%;width:160%;height:90px;pointer-events:none;background:radial-gradient(ellipse at 30% 50%,rgba(220,215,235,.16),transparent 60%),radial-gradient(ellipse at 75% 50%,rgba(220,215,235,.12),transparent 55%);z-index:3}
-.mist.m1{top:30%}.mist.m2{bottom:40px;opacity:.9}
+.scene{position:relative;background:linear-gradient(#9d86bf,#b9a6d4 30%,#a48fc2 52%,#7d6898 72%,#5b4c6b);color:#201b28;border-radius:18px;overflow:hidden;border:4px solid #0b090e;isolation:isolate}
+.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.mist{position:absolute;left:-30%;width:160%;height:110px;pointer-events:none;background:radial-gradient(ellipse at 30% 50%,rgba(236,228,248,.38),transparent 62%),radial-gradient(ellipse at 75% 50%,rgba(236,228,248,.3),transparent 58%);z-index:3}
+.mist.m1{top:34%}.mist.m2{bottom:70px;opacity:.75}
 @media(prefers-reduced-motion:no-preference){.mist.m1{animation:drift 38s linear infinite alternate}.mist.m2{animation:drift 52s linear infinite alternate-reverse}@keyframes drift{from{transform:translateX(-8%)}to{transform:translateX(8%)}}}
 .sky{display:block;width:100%;height:clamp(150px,22vw,230px)}
-.lawn{position:relative;margin-top:-34px;background:linear-gradient(#0c110b,#141b13 45%,#18211a);border-top:5px solid #0b090e;border-radius:50% 50% 0 0/46px 46px 0 0;padding:44px 12px 0}
-.lawn::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#1e281b 0 3px,transparent 4px) 0 0/46px 38px,radial-gradient(circle at 70% 60%,#0e140d 0 3px,transparent 4px) 0 0/58px 44px;border-radius:inherit;pointer-events:none}
+.lawn{position:relative;margin-top:-6px;background:linear-gradient(rgba(91,76,107,0) 0,rgba(91,76,107,.25) 45%,#3c4a35 82%,#28331f);padding:10px 12px 0}
+
 .stones{position:relative;display:flex;flex-direction:column;align-items:stretch;padding-bottom:6px}
 .drow{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:flex-end;gap:18px 30px;position:relative}
-.drow.d2{zoom:.58;filter:brightness(.55) saturate(.6);margin-bottom:-150px;padding:0 8% 0 30%}
-.drow.d1{zoom:.78;filter:brightness(.75) saturate(.8);margin-bottom:-110px;padding:0 26% 0 4%}
+.drow.d2{zoom:.58;filter:saturate(.55) brightness(1.02);opacity:.68;margin-bottom:-150px;padding:0 8% 0 30%}
+.drow.d1{zoom:.78;filter:saturate(.75);opacity:.86;margin-bottom:-110px;padding:0 26% 0 4%}
 .drow.d0{z-index:2}
 .drow .plot:nth-child(2n){margin-bottom:16px}.drow .plot:nth-child(3n){margin-bottom:6px}
 .drow.d0{padding:0 6% 0 14%}
 @media(max-width:600px){.drow.d0,.drow.d1,.drow.d2{padding:0}.drow.d2{margin-bottom:-90px}.drow.d1{margin-bottom:-70px}}
 .plot{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%}
 .plot.t1{transform:rotate(-4deg)}.plot.t3{transform:rotate(3deg)}
-.tomb{position:relative;background:radial-gradient(circle at 18% 14%,rgba(185,194,166,.55) 0 7px,transparent 8px),radial-gradient(circle at 26% 9%,rgba(185,194,166,.45) 0 4px,transparent 5px),radial-gradient(circle at 84% 78%,rgba(201,166,70,.45) 0 6px,transparent 7px),radial-gradient(circle at 60% 40%,rgba(120,126,136,.35) 0 22px,transparent 30px),linear-gradient(160deg,#5c616b,#3d4149);color:#dde0e6;text-shadow:0 -1px 0 rgba(0,0,0,.7);border:4px solid #0b090e;box-shadow:inset -10px 0 0 rgba(0,0,0,.18);width:clamp(140px,40vw,176px);padding:22px 12px 26px;text-align:center;font-family:"IM Fell English",Georgia,serif}
-.tomb .crack{position:absolute;top:10px;right:16px;width:18px;height:40px}
-.plot.t0 .tomb{border-radius:90px 90px 6px 6px;min-height:218px}.plot.t1 .tomb{border-radius:14px 14px 4px 4px;min-height:190px}
-.plot.t2 .tomb{border-radius:999px 999px 6px 6px;min-height:236px;width:clamp(132px,36vw,158px)}.plot.t3 .tomb{border-radius:70px 70px 6px 6px/40px 40px 6px 6px;min-height:212px}
-.mound{position:relative;width:118%;height:34px;margin-top:-16px;background:#2b1d16;border:4px solid #0b090e;border-radius:50% 50% 12px 12px/100% 100% 12px 12px}
-.mound::before,.mound::after{content:"";position:absolute;bottom:22px;width:26px;height:18px;background:#1f2b19;clip-path:polygon(0 100%,15% 20%,30% 100%,45% 0,60% 100%,78% 25%,100% 100%)}
+.tomb{position:relative;color:#221d2a;text-shadow:0 1px 0 rgba(255,255,255,.35);width:clamp(150px,40vw,180px);min-height:250px;padding:78px 20px 34px;text-align:center;font-family:"IM Fell English",Georgia,serif;filter:drop-shadow(6px 8px 0 rgba(20,14,28,.35))}
+.tomb>.ts{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+.tomb>*{position:relative}
+.tomb .crack{position:absolute!important;top:96px;right:22px;width:18px;height:40px}
+.plot.t2 .tomb{width:clamp(130px,34vw,150px);min-height:280px;padding:96px 16px 40px}.plot.t1 .tomb{padding-top:70px}.plot.t3 .tomb{padding-top:64px}
+
+.mound{position:relative;width:130%;height:26px;margin-top:-14px;background:radial-gradient(ellipse at 50% 30%,#46573c,#2c3826 70%);border-radius:50%}
+.mound::before,.mound::after{content:"";position:absolute;bottom:12px;width:34px;height:26px;background:#2f3f2a;clip-path:polygon(0 100%,12% 15%,26% 100%,40% 0,54% 100%,70% 20%,84% 100%,92% 30%,100% 100%)}
 .mound::before{left:-6px}.mound::after{right:-6px}
 .tomb .rip{font-family:"IM Fell English SC",Georgia,serif;font-size:20px;letter-spacing:.08em}.tomb .nm{line-height:1.15;overflow-wrap:anywhere;font-size:17px}
-.tomb .dt,.tomb .by{font-size:13px;font-style:italic}.tomb .tp{font-family:"Cinzel",Georgia,serif;font-weight:800;font-size:32px;color:#d9c2ff;line-height:1.1;margin:4px 0}
-.fence{display:block;width:calc(100% + 24px);height:64px;margin:8px -12px 0}
+.tomb .dt,.tomb .by{font-size:13px;font-style:italic}.tomb .tp{font-family:"Cinzel",Georgia,serif;font-weight:800;font-size:32px;color:#4a2572;text-shadow:0 1px 0 rgba(255,255,255,.3);line-height:1.1;margin:4px 0}
+.grassline{display:block;width:calc(100% + 24px);height:70px;margin:-30px -12px 0;position:relative;z-index:3}
 .sign{position:relative;margin-bottom:-6px;background:#6b4a2e;color:#f4f1f6;font-family:"Pirata One",serif;font-size:26px;padding:10px 20px;border:4px solid #0b090e;transform:rotate(-3deg)}
 .signpost{width:12px;height:46px;background:#4a301c;border:3px solid #0b090e;border-top:0}
 .ghost{position:fixed;left:0;top:0;width:62px;height:72px;padding:0;border:0;background:none;z-index:40;cursor:pointer;touch-action:manipulation;min-height:0}
@@ -251,27 +254,36 @@ window.WAMMY_BOARD_URL = ""; /* optional: link to The Board sheet */
 <section id="yard" hidden><div class="wrap">
   <div class="sec-h"><h2>The graveyard</h2><p>Every 2027 death that scored, newest first.</p></div>
   <div class="scene"><div class="mist m1"></div><svg class="sky" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g fill="#e9e3ef"><circle cx="90" cy="40" r="1.8"/><circle cx="260" cy="22" r="1.4"/><circle cx="420" cy="58" r="1.8"/><circle cx="610" cy="28" r="1.4"/><circle cx="520" cy="96" r="1.2"/><circle cx="330" cy="104" r="1.4"/></g>
-    <circle cx="300" cy="82" r="66" fill="none" stroke="#7a1f2e" stroke-width="18" opacity=".18"/>
-    <circle cx="300" cy="82" r="54" fill="#ece3d8" stroke="#0b090e" stroke-width="4"/><circle cx="282" cy="70" r="9" fill="#d6cbbf"/><circle cx="318" cy="96" r="12" fill="#d6cbbf"/>
-    <defs><filter id="cblur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
-    <g filter="url(#cblur)" fill="#160c20">
-      <g opacity=".92"><ellipse cx="350" cy="118" rx="62" ry="16"/><ellipse cx="318" cy="110" rx="30" ry="14"/><ellipse cx="378" cy="106" rx="26" ry="12"/><ellipse cx="420" cy="120" rx="44" ry="11"/></g>
-      <g opacity=".7"><ellipse cx="232" cy="52" rx="40" ry="9"/><ellipse cx="258" cy="46" rx="22" ry="9"/><ellipse cx="200" cy="56" rx="28" ry="7"/></g>
-    </g>
-    <path d="M0 200 Q160 150 340 178 T700 170 T1040 160 T1200 176 V230 H0Z" fill="#0d0a12" stroke="#0b090e" stroke-width="5"/>
-    <g fill="#0b090e">
-      <path d="M840 168v-50h14v-10l8-24 8 24v10h14v-30h10v-8l9-30 9 30v8h10v30h14v-10l8-24 8 24v10h14v50z"/>
-      <path d="M800 168v-34h8v-8h6v8h6v-8h6v8h6v-8h6v8h8v34z"/><path d="M990 168v-40h8v-8h6v8h6v-8h6v8h6v-8h6v8h8v40z"/>
-    </g>
-    <g fill="#e8c05a" opacity=".85"><rect x="898" y="96" width="4" height="8"/><rect x="866" y="124" width="4" height="7"/><rect x="930" y="118" width="4" height="7"/></g>
-    <g fill="#0b090e"><path d="M1080 64l10 6 10-6-4 8 8 2-10 1-4 8-4-8-10-1 8-2z"/><path d="M700 40l8 5 8-5-3 6 6 2-8 1-3 6-3-6-8-1 6-2z"/><path d="M160 120l7 4 7-4-3 5 6 2-7 1-3 5-3-5-7-1 6-2z"/></g>
-    <g fill="none" stroke="#4b3663" stroke-linecap="round" stroke-linejoin="round" opacity=".5"><path d="M200 216C198 190 204 160 206 138" stroke-width="20"/><path d="M206 140C222 118 246 104 272 96" stroke-width="13"/><path d="M262 100L292 82L322 76" stroke-width="9"/><path d="M284 86L296 64" stroke-width="8"/><path d="M205 150C190 132 176 122 160 118" stroke-width="13"/><path d="M178 124L170 104" stroke-width="8"/><path d="M166 119L146 126" stroke-width="8"/><path d="M206 138C208 118 214 100 222 86" stroke-width="11"/><path d="M218 94L238 74" stroke-width="8"/><path d="M222 86L219 64" stroke-width="8"/><path d="M204 172C220 162 236 160 252 164" stroke-width="10"/><path d="M240 161L258 148" stroke-width="8"/></g>
-    <g fill="none" stroke="#08060b" stroke-linecap="round" stroke-linejoin="round"><path d="M200 216C198 190 204 160 206 138" stroke-width="15"/><path d="M206 140C222 118 246 104 272 96" stroke-width="8"/><path d="M262 100L292 82L322 76" stroke-width="4"/><path d="M284 86L296 64" stroke-width="3"/><path d="M205 150C190 132 176 122 160 118" stroke-width="8"/><path d="M178 124L170 104" stroke-width="3"/><path d="M166 119L146 126" stroke-width="3"/><path d="M206 138C208 118 214 100 222 86" stroke-width="6"/><path d="M218 94L238 74" stroke-width="3"/><path d="M222 86L219 64" stroke-width="3"/><path d="M204 172C220 162 236 160 252 164" stroke-width="5"/><path d="M240 161L258 148" stroke-width="3"/></g>
-    <path d="M186 216q14-8 28 0z" fill="#08060b"/>
-    <g fill="#0b090e" stroke="#0b090e" stroke-width="3"><path d="M430 178v-22q0-12 12-12t12 12v22z"/><path d="M500 174v-16h20v16z"/><path d="M640 172v-18q0-10 10-10t10 10v18z"/><path d="M700 170v-14h6v-8h6v8h6v14z"/></g>
+    <defs>
+      <radialGradient id="moonGlow"><stop offset="0" stop-color="#fbf6ff"/><stop offset=".45" stop-color="#efe3ff" stop-opacity=".7"/><stop offset="1" stop-color="#efe3ff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="stoneFill" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#aaa6b3"/><stop offset=".55" stop-color="#8e8a98"/><stop offset="1" stop-color="#6f6a7a"/></linearGradient>
+      <linearGradient id="stoneFill2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#a39fad"/><stop offset="1" stop-color="#7a7584"/></linearGradient>
+    </defs>
+    <circle cx="930" cy="40" r="120" fill="url(#moonGlow)"/>
+    <circle cx="930" cy="40" r="44" fill="#f7f1fc" stroke="#2a2233" stroke-width="3"/><circle cx="915" cy="30" r="7" fill="#e6dcef"/><circle cx="944" cy="52" r="10" fill="#e6dcef"/>
+    <path d="M0 190L60 150L110 170L170 120L230 160L300 132L360 168L430 140L520 172L600 128L660 150L740 118L820 158L900 134L980 166L1060 126L1130 152L1200 136V230H0Z" fill="#8f7aab" opacity=".75"/>
+    <path d="M0 214L90 186L170 204L260 180L350 206L460 188L560 210L680 184L790 208L900 186L1010 206L1110 186L1200 200V230H0Z" fill="#7a6693" opacity=".8"/>
+    <g fill="#6d5c86" opacity=".7"><path d="M180 214v-30l8-12 8 12v30z"/><path d="M330 214v-24q0-10 10-10t10 10v24z"/><path d="M520 216v-34l7-10 7 10v34z"/><path d="M700 214v-26h6l6-10 6 10h6v26z"/><path d="M860 214v-30q0-12 12-12t12 12v30z"/><path d="M1030 214v-28l8-12 8 12v28z"/></g>
   </svg>
-  <div class="lawn"><div class="mist m2"></div><div class="stones" id="graves"></div><svg class="fence" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><g fill="#0b090e"><path d="M8 64V22l7-14 7 14v42z"/><path d="M38 64V22l7-14 7 14v42z"/><path d="M68 64V22l7-14 7 14v42z"/><path d="M98 64V22l7-14 7 14v42z"/><path d="M128 64V22l7-14 7 14v42z"/><path d="M158 64V22l7-14 7 14v42z"/><path d="M188 64V22l7-14 7 14v42z"/><path d="M218 64V22l7-14 7 14v42z"/><path d="M248 64V22l7-14 7 14v42z"/><path d="M278 64V22l7-14 7 14v42z"/><path d="M308 64V22l7-14 7 14v42z"/><path d="M338 64V22l7-14 7 14v42z"/><path d="M368 64V22l7-14 7 14v42z"/><path d="M398 64V22l7-14 7 14v42z"/><path d="M428 64V22l7-14 7 14v42z"/><path d="M458 64V22l7-14 7 14v42z"/><path d="M488 64V22l7-14 7 14v42z"/><path d="M518 64V22l7-14 7 14v42z"/><path d="M680 64V22l7-14 7 14v42z"/><path d="M710 64V22l7-14 7 14v42z"/><path d="M740 64V22l7-14 7 14v42z"/><path d="M770 64V22l7-14 7 14v42z"/><path d="M800 64V22l7-14 7 14v42z"/><path d="M830 64V22l7-14 7 14v42z"/><path d="M860 64V22l7-14 7 14v42z"/><path d="M890 64V22l7-14 7 14v42z"/><path d="M920 64V22l7-14 7 14v42z"/><path d="M950 64V22l7-14 7 14v42z"/><path d="M980 64V22l7-14 7 14v42z"/><path d="M1010 64V22l7-14 7 14v42z"/><path d="M1040 64V22l7-14 7 14v42z"/><path d="M1070 64V22l7-14 7 14v42z"/><path d="M1100 64V22l7-14 7 14v42z"/><path d="M1130 64V22l7-14 7 14v42z"/><path d="M1160 64V22l7-14 7 14v42z"/><path d="M1190 64V22l7-14 7 14v42z"/><rect x="0" y="26" width="530" height="6"/><rect x="0" y="48" width="530" height="6"/><rect x="670" y="26" width="530" height="6"/><rect x="670" y="48" width="530" height="6"/><rect x="526" y="6" width="12" height="58"/><rect x="662" y="6" width="12" height="58"/><circle cx="532" cy="6" r="8"/><circle cx="668" cy="6" r="8"/></g><path d="M545 64V30q55-34 110 0v34" stroke="#0b090e" stroke-width="5" fill="none"/></svg></div></div>
+  <div class="lawn"><div class="mist m2"></div><div class="stones" id="graves"></div><svg class="grassline" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70V40L14 22L22 44L34 16L44 42L58 24L66 46L80 18L90 44L104 28L112 48L126 20L138 44L150 26L160 48L176 18L188 44L200 30L210 50L224 22L236 44L250 26L262 48L276 20L288 46L300 30L312 50L326 18L338 44L350 28L362 50L376 22L388 46L400 30L412 50L426 20L438 44L450 26L462 48L476 18L488 44L500 30L512 50L526 22L538 46L550 28L562 50L576 20L588 44L600 30L612 50L626 18L638 44L650 26L662 48L676 22L688 46L700 30L712 50L726 20L738 44L750 28L762 50L776 18L788 44L800 30L812 50L826 22L838 46L850 26L862 48L876 20L888 44L900 30L912 50L926 18L938 44L950 28L962 50L976 22L988 46L1000 30L1012 50L1026 20L1038 44L1050 26L1062 48L1076 18L1088 44L1100 30L1112 50L1126 22L1138 46L1150 28L1162 50L1176 20L1188 44L1200 30V70Z" fill="#26311f"/>
+    <path d="M70 70L96 40L170 46L150 70Z" fill="#7b7786" stroke="#0e0b12" stroke-width="3"/><path d="M1010 70L1030 44L1110 38L1124 70Z" fill="#847f8f" stroke="#0e0b12" stroke-width="3"/><path d="M1050 46L1060 60" stroke="#0e0b12" stroke-width="2"/>
+  </svg></div>
+  <svg class="frame" viewBox="0 0 1200 1000" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#0d0a10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 1000C30 820 26 640 40 480C52 330 30 200 0 80" stroke-width="44"/>
+<path d="M36 520C90 450 160 420 230 410" stroke-width="16"/><path d="M150 425C190 380 230 360 280 356" stroke-width="7"/><path d="M200 414C240 420 270 436 300 460" stroke-width="5"/>
+<path d="M40 380C100 300 170 250 250 228" stroke-width="12"/><path d="M180 248C210 200 250 176 300 168" stroke-width="5"/><path d="M230 232C270 236 300 250 330 274" stroke-width="4"/>
+<path d="M30 250C80 170 140 120 210 92" stroke-width="10"/><path d="M150 116C170 70 200 44 240 30" stroke-width="4"/><path d="M190 100C230 104 260 116 290 136" stroke-width="3"/>
+<path d="M20 150C50 90 90 50 130 26" stroke-width="7"/><path d="M90 52C110 20 130 6 150 -6" stroke-width="3"/>
+<path d="M100 460C110 430 104 404 92 384" stroke-width="4"/><path d="M260 412L290 392M276 400L280 372" stroke-width="3"/>
+</g><g transform="translate(1200 0) scale(-1 1)" fill="none" stroke="#0d0a10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 1000C30 820 26 640 40 480C52 330 30 200 0 80" stroke-width="44"/>
+<path d="M36 520C90 450 160 420 230 410" stroke-width="16"/><path d="M150 425C190 380 230 360 280 356" stroke-width="7"/><path d="M200 414C240 420 270 436 300 460" stroke-width="5"/>
+<path d="M40 380C100 300 170 250 250 228" stroke-width="12"/><path d="M180 248C210 200 250 176 300 168" stroke-width="5"/><path d="M230 232C270 236 300 250 330 274" stroke-width="4"/>
+<path d="M30 250C80 170 140 120 210 92" stroke-width="10"/><path d="M150 116C170 70 200 44 240 30" stroke-width="4"/><path d="M190 100C230 104 260 116 290 136" stroke-width="3"/>
+<path d="M20 150C50 90 90 50 130 26" stroke-width="7"/><path d="M90 52C110 20 130 6 150 -6" stroke-width="3"/>
+<path d="M100 460C110 430 104 404 92 384" stroke-width="4"/><path d="M260 412L290 392M276 400L280 372" stroke-width="3"/>
+</g></svg></div>
   <div class="two" style="margin-top:36px">
     <div><h3 class="mini">Most picked</h3><div class="rows" id="popular"></div></div>
     <div><h3 class="mini">Closest to the century, still standing</h3><div class="rows" id="oldest"></div></div>
@@ -474,11 +486,12 @@ function lineupHTML(p){
     return `<li class="${s.dead?'dead':''}${!c?' unk':''}"><span>${esc(s.name)}</span><span>${right}</span></li>`}).join('');
   return `<ul class="picks">${li}</ul>`}
 
+const TS=['<svg class="ts" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M12 160V58Q12 30 50 3Q88 30 88 58V160Z" fill="url(#stoneFill)" stroke="#0e0b12" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M22 150V62Q22 40 50 18Q78 40 78 62V150Z" fill="none" stroke="#4d4857" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>','<svg class="ts" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M8 160V54Q8 42 20 40Q28 18 50 6Q72 18 80 40Q92 42 92 54V160Z" fill="url(#stoneFill2)" stroke="#0e0b12" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M18 150V58Q18 50 26 48Q34 30 50 20Q66 30 74 48Q82 50 82 58V150Z" fill="none" stroke="#4d4857" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>','<svg class="ts" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M24 140V40L50 4L76 40V140ZM8 160V138H92V160Z" fill="url(#stoneFill)" stroke="#0e0b12" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M32 132V44L50 18L68 44V132Z" fill="none" stroke="#4d4857" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>','<svg class="ts" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M8 160V50H16L50 14L84 50H92V160Z" fill="url(#stoneFill2)" stroke="#0e0b12" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M18 150V58H24L50 30L76 58H82V150Z" fill="none" stroke="#4d4857" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>'];
 function renderYard(has,S,D){
   $('yard').hidden=!has;if(!has)return;
   const who=new Map();S.forEach(p=>p.line.forEach(s=>{const k=norm(s.name);if(!who.has(k))who.set(k,{name:s.c?s.c.name:s.name,c:s.c,by:[]});who.get(k).by.push(p.name)}));
   const dead=[...who.values()].filter(x=>x.c&&x.c.died&&x.c.born&&dkey(x.c.died)>=LOCKKEY&&dkey(x.c.died)<=SEASON_END).sort((a,b)=>dkey(b.c.died)-dkey(a.c.died));
-  const tombs=dead.map((x,i)=>{const age=ageAt(x.c.born,x.c.died),pts=age>=100?0:100-age;return `<div class="plot t${i%4}"><div class="tomb">${i%2?'<svg class="crack" viewBox="0 0 18 40" aria-hidden="true"><path d="M9 0L5 12l7 8-6 12 3 8" stroke="#0b090e" stroke-width="2.5" fill="none"/></svg>':''}<div class="rip">R.I.P.</div><div class="nm">${esc(x.name)}</div><div class="dt">${fmtD(x.c.died)} · age ${age}</div><div class="num tp">${age>=100?'100+':'+'+pts}</div><div class="by">${x.by.map(esc).join(', ')}</div></div><div class="mound"></div></div>`});const rows=[tombs.slice(0,2),tombs.slice(2,4),tombs.slice(4)];
+  const tombs=dead.map((x,i)=>{const age=ageAt(x.c.born,x.c.died),pts=age>=100?0:100-age;return `<div class="plot t${i%4}"><div class="tomb">${TS[i%4]}${i%2?'<svg class="crack" viewBox="0 0 18 40" aria-hidden="true"><path d="M9 0L5 12l7 8-6 12 3 8" stroke="#0b090e" stroke-width="2.5" fill="none"/></svg>':''}<div class="rip">R.I.P.</div><div class="nm">${esc(x.name)}</div><div class="dt">${fmtD(x.c.died)} · age ${age}</div><div class="num tp">${age>=100?'100+':'+'+pts}</div><div class="by">${x.by.map(esc).join(', ')}</div></div><div class="mound"></div></div>`});const rows=[tombs.slice(0,2),tombs.slice(2,4),tombs.slice(4)];
   $('graves').innerHTML=dead.length?rows.map((r,d)=>r.length?`<div class="drow d${d}">${r.join('')}</div>`:'').reverse().join(''):'<div class="plot"><div class="sign">Plots available</div><div class="signpost"></div><div class="mound" style="width:140px"></div></div>';
   const pop=[...who.values()].sort((a,b)=>b.by.length-a.by.length||a.name.localeCompare(b.name)).slice(0,8),pm=Math.max(1,...pop.map(x=>x.by.length));
   $('popular').innerHTML=pop.map(x=>`<div class="row"><span>${esc(x.name)}</span><span class="num">${x.by.length}</span><div class="bar"><i style="width:${x.by.length/pm*100}%"></i></div></div>`).join('');
