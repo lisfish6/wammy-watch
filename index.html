@@ -126,15 +126,16 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 .scene{position:relative;background:linear-gradient(#9d86bf,#b9a6d4 30%,#a48fc2 52%,#7d6898 72%,#5b4c6b);color:#201b28;border-radius:18px;overflow:hidden;border:4px solid #0b090e;isolation:isolate}
 .frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .mist{position:absolute;left:-30%;width:160%;height:110px;pointer-events:none;background:radial-gradient(ellipse at 30% 50%,rgba(236,228,248,.38),transparent 62%),radial-gradient(ellipse at 75% 50%,rgba(236,228,248,.3),transparent 58%);z-index:3}
-.mist.m1{top:34%}.mist.m2{bottom:70px;opacity:.75}
+.mist.m1{top:4%}.mist.m2{bottom:70px;opacity:.75}
 @media(prefers-reduced-motion:no-preference){.mist.m1{animation:drift 38s linear infinite alternate}.mist.m2{animation:drift 52s linear infinite alternate-reverse}@keyframes drift{from{transform:translateX(-8%)}to{transform:translateX(8%)}}}
 .sky{display:block;width:100%;height:clamp(150px,22vw,230px)}
-.lawn{position:relative;margin-top:-6px;background:linear-gradient(#7f6b99 0,#a08cbc 16%,#9a86b6 40%,#6f6487 62%,#3c4a35 84%,#28331f);padding:10px 12px 0}
+.lawn{position:relative;margin-top:-6px;background:linear-gradient(#5f7350 0,#566a45 30%,#4a5c3a 55%,#3a4a2f 80%,#28331f);padding:10px 12px 0}
 
+.lawn::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2290%22 height=%2256%22 viewBox=%220 0 90 56%22%3E%3Cg fill=%22none%22 stroke-linecap=%22round%22 stroke-width=%222%22%3E%3Cpath d=%22M10 40l-3-9M12 40l1-11M14 40l4-8%22 stroke=%22%232c3a24%22/%3E%3Cpath d=%22M55 18l-3-8M57 18l1-10M59 18l4-7%22 stroke=%22%232c3a24%22/%3E%3Cpath d=%22M74 50l-2-7M76 50l1-8M78 50l3-6%22 stroke=%22%23768a63%22/%3E%3Cpath d=%22M32 26l-2-6M34 26l1-7M36 26l3-5%22 stroke=%22%23768a63%22/%3E%3C/g%3E%3C/svg%3E")}
 .stones{position:relative;z-index:5;display:flex;flex-direction:column;align-items:stretch;padding-bottom:6px}
 .drow{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:flex-end;gap:18px 30px;position:relative}
-.drow.d2{zoom:.58;filter:saturate(.55) brightness(1.02);opacity:.68;margin-bottom:-150px;padding:0 8% 0 30%}
-.drow.d1{zoom:.78;filter:saturate(.75);opacity:.86;margin-bottom:-110px;padding:0 26% 0 4%}
+.drow.d2{zoom:.58;filter:saturate(.6) brightness(.9);margin-bottom:-150px;padding:0 8% 0 30%}
+.drow.d1{zoom:.78;filter:saturate(.8) brightness(.95);margin-bottom:-110px;padding:0 26% 0 4%}
 .drow.d0{z-index:2}
 .drow .plot:nth-child(2n){margin-bottom:16px}.drow .plot:nth-child(3n){margin-bottom:6px}
 .drow.d0{padding:0 6% 0 14%}
@@ -147,8 +148,8 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 .tomb .crack{position:absolute!important;top:56%;right:7px;width:18px;height:40px}
 .plot.t2 .tomb{width:clamp(150px,38vw,172px);min-height:280px;padding:100px 24px 44px}.plot.t1 .tomb{padding-top:70px}.plot.t3 .tomb{padding-top:64px}
 
-.mound{position:relative;width:130%;height:26px;margin-top:-14px;background:radial-gradient(ellipse at 50% 30%,#46573c,#2c3826 70%);border-radius:50%}
-.mound::before,.mound::after{content:"";position:absolute;bottom:12px;width:34px;height:26px;background:#2f3f2a;clip-path:polygon(0 100%,12% 15%,26% 100%,40% 0,54% 100%,70% 20%,84% 100%,92% 30%,100% 100%)}
+.mound{position:relative;width:130%;height:26px;margin-top:-14px;background:radial-gradient(ellipse at 50% 30%,#3a4a2f,#24301d 70%);border-radius:50%}
+.mound::before,.mound::after{content:"";position:absolute;bottom:12px;width:34px;height:26px;background:#243020;clip-path:polygon(0 100%,12% 15%,26% 100%,40% 0,54% 100%,70% 20%,84% 100%,92% 30%,100% 100%)}
 .mound::before{left:-6px}.mound::after{right:-6px}
 .tomb .rip{font-family:"IM Fell English SC",Georgia,serif;font-size:20px;letter-spacing:.08em}.tomb .nm{line-height:1.15;overflow-wrap:anywhere;font-size:16px;padding:0 4px}
 .tomb .dt,.tomb .by{font-size:13px;font-style:italic}.tomb .tp{font-family:"Cinzel",Georgia,serif;font-weight:800;font-size:32px;color:#4a2572;text-shadow:0 1px 0 rgba(255,255,255,.3);line-height:1.1;margin:4px 0}
@@ -178,6 +179,7 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 .sr{position:absolute;left:-9999px}.deskacts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .fixes{text-align:left;margin:14px auto;max-width:640px;padding-left:20px}.fixes li{margin:4px 0}
 .mylist{text-align:left;columns:2 240px;max-width:760px;margin:16px auto;padding-left:28px}.mylist li{break-inside:avoid;margin:3px 0}.mylist small{color:var(--mute)}.mylist .bad{color:#b4235a}
+.pw{position:relative;display:block;margin-top:6px}#enter .pw input{margin-top:0;padding-right:52px}.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;min-height:40px;padding:0;border:0;border-radius:8px;justify-content:center;color:var(--mute)}.eye:hover{color:var(--acct)}#fForgot{min-height:44px}
 .gatelist{text-align:left;max-width:640px;margin:10px auto 18px}
 .sealed{border:3px double var(--acct);border-radius:16px;padding:28px;text-align:center}.sealed h3{font-family:"Pirata One",serif;font-size:40px;font-weight:400;margin-bottom:6px}
 .linkbtn{border:0;padding:0;min-height:0;background:none;color:var(--acct);text-decoration:underline;font:inherit;cursor:pointer}
@@ -225,9 +227,13 @@ window.WAMMY_BOARD_URL = ""; /* optional: link to The Board sheet */
     <div class="who2">
       <label for="fName">Your name<input id="fName" maxlength="40" autocomplete="nickname"></label>
       <label for="fEmail">Email <small>only the commissioner sees it</small><input id="fEmail" type="email" maxlength="100" autocomplete="email" autocapitalize="off"></label>
-      <label for="fSecret">Secret word <small>pick one now, use it to come back</small><input id="fSecret" type="password" maxlength="60" autocomplete="current-password" autocapitalize="off"></label>
+      <div><label for="fSecret">Secret word <small>pick one now, use it to come back</small></label><span class="pw"><input id="fSecret" type="password" maxlength="60" autocomplete="current-password" autocapitalize="off"><button type="button" class="eye" data-for="fSecret" aria-label="Show secret word" aria-pressed="false"></button></span></div>
     </div>
-    <div class="deskacts" style="margin-top:-8px"><button type="button" id="fLoad">Load my saved picks</button><span class="note" id="fLoadMsg" aria-live="polite"></span></div>
+    <div class="deskacts" style="margin-top:-8px"><button type="button" id="fLoad">Load my saved picks</button><button type="button" class="linkbtn" id="fForgot" aria-expanded="false" aria-controls="fReset">Forgot your secret word?</button><span class="note" id="fLoadMsg" aria-live="polite"></span></div>
+    <div id="fReset" class="paste" hidden><p class="note">We'll email a 6-digit code to the email above, if it has saved picks. The code works for 30 minutes.</p>
+      <div class="deskacts"><button type="button" id="fSendCode">Email me a code</button></div>
+      <div class="who2"><label for="fCode">Code from the email<input id="fCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><div><label for="fNew">New secret word</label><span class="pw"><input id="fNew" type="password" maxlength="60" autocomplete="new-password" autocapitalize="off"><button type="button" class="eye" data-for="fNew" aria-label="Show secret word" aria-pressed="false"></button></span></div></div>
+      <div class="deskacts"><button type="button" class="btn go" id="fDoReset">Set my new secret word</button></div><p class="note" id="fResetMsg" aria-live="polite"></p></div>
     <input id="fWebsite" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <details class="paste"><summary>Already have your list somewhere? Paste it all at once</summary>
       <label for="fPaste" class="sr">Paste your list</label>
@@ -264,8 +270,9 @@ window.WAMMY_BOARD_URL = ""; /* optional: link to The Board sheet */
     <path d="M0 190L60 150L110 170L170 120L230 160L300 132L360 168L430 140L520 172L600 128L660 150L740 118L820 158L900 134L980 166L1060 126L1130 152L1200 136V230H0Z" fill="#8f7aab" opacity=".75"/>
     <path d="M0 214L90 186L170 204L260 180L350 206L460 188L560 210L680 184L790 208L900 186L1010 206L1110 186L1200 200V230H0Z" fill="#7a6693" opacity=".8"/>
     <g fill="#6d5c86" opacity=".7"><path d="M180 214v-30l8-12 8 12v30z"/><path d="M330 214v-24q0-10 10-10t10 10v24z"/><path d="M520 216v-34l7-10 7 10v34z"/><path d="M700 214v-26h6l6-10 6 10h6v26z"/><path d="M860 214v-30q0-12 12-12t12 12v30z"/><path d="M1030 214v-28l8-12 8 12v28z"/></g>
+    <path d="M0 230V204C180 180 380 170 600 186C820 202 1010 168 1200 180V230Z" fill="#5f7350"/><path d="M0 204C180 180 380 170 600 186C820 202 1010 168 1200 180" fill="none" stroke="#2a3522" stroke-width="2.5"/>
   </svg>
-  <div class="lawn"><div class="mist m2"></div><div class="stones" id="graves"></div><svg class="grassline" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+  <div class="lawn"><div class="stones" id="graves"></div><svg class="grassline" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 70V40L14 22L22 44L34 16L44 42L58 24L66 46L80 18L90 44L104 28L112 48L126 20L138 44L150 26L160 48L176 18L188 44L200 30L210 50L224 22L236 44L250 26L262 48L276 20L288 46L300 30L312 50L326 18L338 44L350 28L362 50L376 22L388 46L400 30L412 50L426 20L438 44L450 26L462 48L476 18L488 44L500 30L512 50L526 22L538 46L550 28L562 50L576 20L588 44L600 30L612 50L626 18L638 44L650 26L662 48L676 22L688 46L700 30L712 50L726 20L738 44L750 28L762 50L776 18L788 44L800 30L812 50L826 22L838 46L850 26L862 48L876 20L888 44L900 30L912 50L926 18L938 44L950 28L962 50L976 22L988 46L1000 30L1012 50L1026 20L1038 44L1050 26L1062 48L1076 18L1088 44L1100 30L1112 50L1126 22L1138 46L1150 28L1162 50L1176 20L1188 44L1200 30V70Z" fill="#26311f"/>
     <path d="M70 70L96 40L170 46L150 70Z" fill="#7b7786" stroke="#0e0b12" stroke-width="3"/><path d="M1010 70L1030 44L1110 38L1124 70Z" fill="#847f8f" stroke="#0e0b12" stroke-width="3"/><path d="M1050 46L1060 60" stroke="#0e0b12" stroke-width="2"/>
   </svg></div>
@@ -556,6 +563,26 @@ $('fLoad').addEventListener('click',async()=>{const email=$('fEmail').value.trim
     lm.textContent=`Loaded ${n} of 20 picks. Add or swap any of them, then save.`}
   catch{lm.textContent='That did not reach the vault. Check your connection and try again.'}
   finally{b.disabled=false}});
+const EYE='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>';
+const EYEX=EYE.replace('</svg>','<path d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>');
+document.querySelectorAll('.eye').forEach(b=>{b.innerHTML=EYE;b.addEventListener('click',()=>{const i=$(b.dataset.for),show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?EYEX:EYE;b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',(show?'Hide':'Show')+' secret word')})});
+const okMail=e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+const post=async o=>(await fetch(window.WAMMY_API_URL,{method:'POST',body:JSON.stringify(o)})).json();
+$('fForgot').addEventListener('click',()=>{const r=$('fReset');r.hidden=!r.hidden;$('fForgot').setAttribute('aria-expanded',String(!r.hidden));if(!r.hidden){$('fResetMsg').textContent='';(okMail($('fEmail').value.trim())?$('fSendCode'):$('fEmail')).focus()}});
+$('fSendCode').addEventListener('click',async()=>{const email=$('fEmail').value.trim(),m=$('fResetMsg');
+  if(!okMail(email)){m.textContent='Add your email above first.';$('fEmail').focus();return}
+  const b=$('fSendCode');b.disabled=true;m.textContent='Sending…';
+  try{const d=await post({action:'forgot',email});m.textContent=d.ok?(d.message||'Check your email for a 6-digit code.'):(d.error||'That did not work. Try again.');if(d.ok)$('fCode').focus()}
+  catch{m.textContent='That did not reach the vault. Check your connection and try again.'}finally{b.disabled=false}});
+$('fDoReset').addEventListener('click',async()=>{const email=$('fEmail').value.trim(),code=$('fCode').value.replace(/\D/g,''),secret=$('fNew').value.trim(),m=$('fResetMsg');
+  if(!okMail(email)){m.textContent='Add your email above first.';$('fEmail').focus();return}
+  if(code.length!==6){m.textContent='Type the 6-digit code from the email.';$('fCode').focus();return}
+  if(secret.length<4){m.textContent='Pick a new secret word with at least 4 letters.';$('fNew').focus();return}
+  const b=$('fDoReset');b.disabled=true;m.textContent='Changing your secret word…';
+  try{const d=await post({action:'reset',email,code,secret});
+    if(!d.ok){m.textContent=d.error||'That did not work. Try again.';return}
+    $('fSecret').value=secret;$('fCode').value='';$('fNew').value='';$('fReset').hidden=true;$('fForgot').setAttribute('aria-expanded','false');$('fLoad').click()}
+  catch{m.textContent='That did not reach the vault. Check your connection and try again.'}finally{b.disabled=false}});
 $('fFill').addEventListener('click',()=>{
   const lines=$('fPaste').value.split(/\r?\n|;/).map(l=>l.replace(/^\s*(\d+[.)\]:-]?|[-*•])\s*/,'').replace(/^(alternates?|alts?|picks?)\s*:?\s*$/i,'').trim()).filter(Boolean);
   if(!lines.length){$('fErr').textContent='Paste at least one name first.';return}
