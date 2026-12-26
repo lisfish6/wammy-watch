@@ -128,9 +128,15 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 .mist.m1{top:30%}.mist.m2{bottom:40px;opacity:.9}
 @media(prefers-reduced-motion:no-preference){.mist.m1{animation:drift 38s linear infinite alternate}.mist.m2{animation:drift 52s linear infinite alternate-reverse}@keyframes drift{from{transform:translateX(-8%)}to{transform:translateX(8%)}}}
 .sky{display:block;width:100%;height:clamp(150px,22vw,230px)}
-.lawn{position:relative;margin-top:-34px;background:#141b13;border-top:5px solid #0b090e;border-radius:50% 50% 0 0/46px 46px 0 0;padding:44px 12px 0}
+.lawn{position:relative;margin-top:-34px;background:linear-gradient(#0c110b,#141b13 45%,#18211a);border-top:5px solid #0b090e;border-radius:50% 50% 0 0/46px 46px 0 0;padding:44px 12px 0}
 .lawn::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#1e281b 0 3px,transparent 4px) 0 0/46px 38px,radial-gradient(circle at 70% 60%,#0e140d 0 3px,transparent 4px) 0 0/58px 44px;border-radius:inherit;pointer-events:none}
-.stones{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:26px 26px;padding-bottom:6px}
+.stones{position:relative;display:flex;flex-direction:column;align-items:stretch;padding-bottom:6px}
+.drow{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:18px 30px;position:relative}
+.drow.d2{zoom:.58;filter:brightness(.55) saturate(.6);margin-bottom:-58px;padding-left:22%}
+.drow.d1{zoom:.78;filter:brightness(.75) saturate(.8);margin-bottom:-46px;padding-right:14%}
+.drow.d0{z-index:2}
+.drow .plot:nth-child(2n){margin-bottom:16px}.drow .plot:nth-child(3n){margin-bottom:6px}
+@media(max-width:600px){.drow.d2{padding-left:0}.drow.d1{padding-right:0}}
 .plot{position:relative;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%}
 .plot.t1{transform:rotate(-4deg)}.plot.t3{transform:rotate(3deg)}
 .tomb{position:relative;background:radial-gradient(circle at 18% 14%,rgba(185,194,166,.55) 0 7px,transparent 8px),radial-gradient(circle at 26% 9%,rgba(185,194,166,.45) 0 4px,transparent 5px),radial-gradient(circle at 84% 78%,rgba(201,166,70,.45) 0 6px,transparent 7px),radial-gradient(circle at 60% 40%,rgba(120,126,136,.35) 0 22px,transparent 30px),linear-gradient(160deg,#5c616b,#3d4149);color:#dde0e6;text-shadow:0 -1px 0 rgba(0,0,0,.7);border:4px solid #0b090e;box-shadow:inset -10px 0 0 rgba(0,0,0,.18);width:clamp(140px,40vw,176px);padding:22px 12px 26px;text-align:center;font-family:"IM Fell English",Georgia,serif}
@@ -243,8 +249,11 @@ window.WAMMY_BOARD_URL = ""; /* optional: link to The Board sheet */
     <g fill="#e9e3ef"><circle cx="90" cy="40" r="1.8"/><circle cx="260" cy="22" r="1.4"/><circle cx="420" cy="58" r="1.8"/><circle cx="610" cy="28" r="1.4"/><circle cx="520" cy="96" r="1.2"/><circle cx="330" cy="104" r="1.4"/></g>
     <circle cx="300" cy="82" r="66" fill="none" stroke="#7a1f2e" stroke-width="18" opacity=".18"/>
     <circle cx="300" cy="82" r="54" fill="#ece3d8" stroke="#0b090e" stroke-width="4"/><circle cx="282" cy="70" r="9" fill="#d6cbbf"/><circle cx="318" cy="96" r="12" fill="#d6cbbf"/>
-    <path d="M200 92c30-12 70-6 110-14s90 4 120-6c-30 18-80 14-120 22s-80 4-110-2z" fill="#140b1c" opacity=".9"/>
-    <path d="M232 58c20-8 50-2 76-8s56 2 70-4c-20 12-50 10-76 14s-54 2-70-2z" fill="#140b1c" opacity=".75"/>
+    <defs><filter id="cblur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    <g filter="url(#cblur)" fill="#160c20">
+      <g opacity=".92"><ellipse cx="350" cy="118" rx="62" ry="16"/><ellipse cx="318" cy="110" rx="30" ry="14"/><ellipse cx="378" cy="106" rx="26" ry="12"/><ellipse cx="420" cy="120" rx="44" ry="11"/></g>
+      <g opacity=".7"><ellipse cx="232" cy="52" rx="40" ry="9"/><ellipse cx="258" cy="46" rx="22" ry="9"/><ellipse cx="200" cy="56" rx="28" ry="7"/></g>
+    </g>
     <path d="M0 200 Q160 150 340 178 T700 170 T1040 160 T1200 176 V230 H0Z" fill="#0d0a12" stroke="#0b090e" stroke-width="5"/>
     <g fill="#0b090e">
       <path d="M840 168v-50h14v-10l8-24 8 24v10h14v-30h10v-8l9-30 9 30v8h10v30h14v-10l8-24 8 24v10h14v50z"/>
@@ -252,8 +261,10 @@ window.WAMMY_BOARD_URL = ""; /* optional: link to The Board sheet */
     </g>
     <g fill="#e8c05a" opacity=".85"><rect x="898" y="96" width="4" height="8"/><rect x="866" y="124" width="4" height="7"/><rect x="930" y="118" width="4" height="7"/></g>
     <g fill="#0b090e"><path d="M1080 64l10 6 10-6-4 8 8 2-10 1-4 8-4-8-10-1 8-2z"/><path d="M700 40l8 5 8-5-3 6 6 2-8 1-3 6-3-6-8-1 6-2z"/><path d="M160 120l7 4 7-4-3 5 6 2-7 1-3 5-3-5-7-1 6-2z"/></g>
-    <path d="M120 200c0-40-6-70-26-96m20 46c10-14 24-20 40-22m-48-6c-12-12-26-14-40-10m54-16c6-16 16-24 28-30m-44 8c2-18 8-30 16-40" stroke="#0b090e" stroke-width="12" fill="none" stroke-linecap="round"/>
-    <path d="M154 110l6-6 6 6-6-2z" fill="#0b090e"/>
+    <path d="M196 214c4-34 2-62 14-92c8-20 22-34 40-46m-48 74c16-6 34-4 52 6c14 8 26 10 40 4m-86-40c18-12 44-16 70-12m-60 2c4-18 0-34-10-48m30 12c14-14 34-20 56-18m-112 66c-16-10-34-12-52-6m48-28c-10-14-24-22-40-24" stroke="#4b3663" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+    <path d="M196 214c4-34 2-62 14-92c8-20 22-34 40-46m-48 74c16-6 34-4 52 6c14 8 26 10 40 4m-86-40c18-12 44-16 70-12m-60 2c4-18 0-34-10-48m30 12c14-14 34-20 56-18m-112 66c-16-10-34-12-52-6m48-28c-10-14-24-22-40-24" stroke="#08060b" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M196 214c4-34 2-62 14-92" stroke="#08060b" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M288 66c4-6 10-6 14-2l6-3-3 6c2 6-2 10-8 10h-10z" fill="#08060b"/>
     <g fill="#0b090e" stroke="#0b090e" stroke-width="3"><path d="M430 178v-22q0-12 12-12t12 12v22z"/><path d="M500 174v-16h20v16z"/><path d="M640 172v-18q0-10 10-10t10 10v18z"/><path d="M700 170v-14h6v-8h6v8h6v14z"/></g>
   </svg>
   <div class="lawn"><div class="mist m2"></div><div class="stones" id="graves"></div><svg class="fence" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><g fill="#0b090e"><path d="M8 64V22l7-14 7 14v42z"/><path d="M38 64V22l7-14 7 14v42z"/><path d="M68 64V22l7-14 7 14v42z"/><path d="M98 64V22l7-14 7 14v42z"/><path d="M128 64V22l7-14 7 14v42z"/><path d="M158 64V22l7-14 7 14v42z"/><path d="M188 64V22l7-14 7 14v42z"/><path d="M218 64V22l7-14 7 14v42z"/><path d="M248 64V22l7-14 7 14v42z"/><path d="M278 64V22l7-14 7 14v42z"/><path d="M308 64V22l7-14 7 14v42z"/><path d="M338 64V22l7-14 7 14v42z"/><path d="M368 64V22l7-14 7 14v42z"/><path d="M398 64V22l7-14 7 14v42z"/><path d="M428 64V22l7-14 7 14v42z"/><path d="M458 64V22l7-14 7 14v42z"/><path d="M488 64V22l7-14 7 14v42z"/><path d="M518 64V22l7-14 7 14v42z"/><path d="M680 64V22l7-14 7 14v42z"/><path d="M710 64V22l7-14 7 14v42z"/><path d="M740 64V22l7-14 7 14v42z"/><path d="M770 64V22l7-14 7 14v42z"/><path d="M800 64V22l7-14 7 14v42z"/><path d="M830 64V22l7-14 7 14v42z"/><path d="M860 64V22l7-14 7 14v42z"/><path d="M890 64V22l7-14 7 14v42z"/><path d="M920 64V22l7-14 7 14v42z"/><path d="M950 64V22l7-14 7 14v42z"/><path d="M980 64V22l7-14 7 14v42z"/><path d="M1010 64V22l7-14 7 14v42z"/><path d="M1040 64V22l7-14 7 14v42z"/><path d="M1070 64V22l7-14 7 14v42z"/><path d="M1100 64V22l7-14 7 14v42z"/><path d="M1130 64V22l7-14 7 14v42z"/><path d="M1160 64V22l7-14 7 14v42z"/><path d="M1190 64V22l7-14 7 14v42z"/><rect x="0" y="26" width="530" height="6"/><rect x="0" y="48" width="530" height="6"/><rect x="670" y="26" width="530" height="6"/><rect x="670" y="48" width="530" height="6"/><rect x="526" y="6" width="12" height="58"/><rect x="662" y="6" width="12" height="58"/><circle cx="532" cy="6" r="8"/><circle cx="668" cy="6" r="8"/></g><path d="M545 64V30q55-34 110 0v34" stroke="#0b090e" stroke-width="5" fill="none"/></svg></div></div>
@@ -463,7 +474,8 @@ function renderYard(has,S,D){
   $('yard').hidden=!has;if(!has)return;
   const who=new Map();S.forEach(p=>p.line.forEach(s=>{const k=norm(s.name);if(!who.has(k))who.set(k,{name:s.c?s.c.name:s.name,c:s.c,by:[]});who.get(k).by.push(p.name)}));
   const dead=[...who.values()].filter(x=>x.c&&x.c.died&&x.c.born&&dkey(x.c.died)>=LOCKKEY&&dkey(x.c.died)<=SEASON_END).sort((a,b)=>dkey(b.c.died)-dkey(a.c.died));
-  $('graves').innerHTML=dead.length?dead.map((x,i)=>{const age=ageAt(x.c.born,x.c.died),pts=age>=100?0:100-age;return `<div class="plot t${i%4}"><div class="tomb">${i%2?'<svg class="crack" viewBox="0 0 18 40" aria-hidden="true"><path d="M9 0L5 12l7 8-6 12 3 8" stroke="#0b090e" stroke-width="2.5" fill="none"/></svg>':''}<div class="rip">R.I.P.</div><div class="nm">${esc(x.name)}</div><div class="dt">${fmtD(x.c.died)} · age ${age}</div><div class="num tp">${age>=100?'100+':'+'+pts}</div><div class="by">${x.by.map(esc).join(', ')}</div></div><div class="mound"></div></div>`}).join(''):'<div class="plot"><div class="sign">Plots available</div><div class="signpost"></div><div class="mound" style="width:140px"></div></div>';
+  const tombs=dead.map((x,i)=>{const age=ageAt(x.c.born,x.c.died),pts=age>=100?0:100-age;return `<div class="plot t${i%4}"><div class="tomb">${i%2?'<svg class="crack" viewBox="0 0 18 40" aria-hidden="true"><path d="M9 0L5 12l7 8-6 12 3 8" stroke="#0b090e" stroke-width="2.5" fill="none"/></svg>':''}<div class="rip">R.I.P.</div><div class="nm">${esc(x.name)}</div><div class="dt">${fmtD(x.c.died)} · age ${age}</div><div class="num tp">${age>=100?'100+':'+'+pts}</div><div class="by">${x.by.map(esc).join(', ')}</div></div><div class="mound"></div></div>`});const rows=[tombs.slice(0,2),tombs.slice(2,4),tombs.slice(4)];
+  $('graves').innerHTML=dead.length?rows.map((r,d)=>r.length?`<div class="drow d${d}">${r.join('')}</div>`:'').reverse().join(''):'<div class="plot"><div class="sign">Plots available</div><div class="signpost"></div><div class="mound" style="width:140px"></div></div>';
   const pop=[...who.values()].sort((a,b)=>b.by.length-a.by.length||a.name.localeCompare(b.name)).slice(0,8),pm=Math.max(1,...pop.map(x=>x.by.length));
   $('popular').innerHTML=pop.map(x=>`<div class="row"><span>${esc(x.name)}</span><span class="num">${x.by.length}</span><div class="bar"><i style="width:${x.by.length/pm*100}%"></i></div></div>`).join('');
   const n=new Date(),today={y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate()};
