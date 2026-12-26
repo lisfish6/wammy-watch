@@ -129,9 +129,9 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 .mist.m1{top:34%}.mist.m2{bottom:70px;opacity:.75}
 @media(prefers-reduced-motion:no-preference){.mist.m1{animation:drift 38s linear infinite alternate}.mist.m2{animation:drift 52s linear infinite alternate-reverse}@keyframes drift{from{transform:translateX(-8%)}to{transform:translateX(8%)}}}
 .sky{display:block;width:100%;height:clamp(150px,22vw,230px)}
-.lawn{position:relative;margin-top:-6px;background:linear-gradient(rgba(91,76,107,0) 0,rgba(91,76,107,.25) 45%,#3c4a35 82%,#28331f);padding:10px 12px 0}
+.lawn{position:relative;margin-top:-6px;background:linear-gradient(#7f6b99 0,#a08cbc 16%,#9a86b6 40%,#6f6487 62%,#3c4a35 84%,#28331f);padding:10px 12px 0}
 
-.stones{position:relative;display:flex;flex-direction:column;align-items:stretch;padding-bottom:6px}
+.stones{position:relative;z-index:5;display:flex;flex-direction:column;align-items:stretch;padding-bottom:6px}
 .drow{display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:flex-end;gap:18px 30px;position:relative}
 .drow.d2{zoom:.58;filter:saturate(.55) brightness(1.02);opacity:.68;margin-bottom:-150px;padding:0 8% 0 30%}
 .drow.d1{zoom:.78;filter:saturate(.75);opacity:.86;margin-bottom:-110px;padding:0 26% 0 4%}
@@ -144,13 +144,13 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 .tomb{position:relative;color:#221d2a;text-shadow:0 1px 0 rgba(255,255,255,.35);width:clamp(150px,40vw,180px);min-height:250px;padding:78px 20px 34px;text-align:center;font-family:"IM Fell English",Georgia,serif;filter:drop-shadow(6px 8px 0 rgba(20,14,28,.35))}
 .tomb>.ts{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
 .tomb>*{position:relative}
-.tomb .crack{position:absolute!important;top:96px;right:22px;width:18px;height:40px}
-.plot.t2 .tomb{width:clamp(130px,34vw,150px);min-height:280px;padding:96px 16px 40px}.plot.t1 .tomb{padding-top:70px}.plot.t3 .tomb{padding-top:64px}
+.tomb .crack{position:absolute!important;top:56%;right:7px;width:18px;height:40px}
+.plot.t2 .tomb{width:clamp(150px,38vw,172px);min-height:280px;padding:100px 24px 44px}.plot.t1 .tomb{padding-top:70px}.plot.t3 .tomb{padding-top:64px}
 
 .mound{position:relative;width:130%;height:26px;margin-top:-14px;background:radial-gradient(ellipse at 50% 30%,#46573c,#2c3826 70%);border-radius:50%}
 .mound::before,.mound::after{content:"";position:absolute;bottom:12px;width:34px;height:26px;background:#2f3f2a;clip-path:polygon(0 100%,12% 15%,26% 100%,40% 0,54% 100%,70% 20%,84% 100%,92% 30%,100% 100%)}
 .mound::before{left:-6px}.mound::after{right:-6px}
-.tomb .rip{font-family:"IM Fell English SC",Georgia,serif;font-size:20px;letter-spacing:.08em}.tomb .nm{line-height:1.15;overflow-wrap:anywhere;font-size:17px}
+.tomb .rip{font-family:"IM Fell English SC",Georgia,serif;font-size:20px;letter-spacing:.08em}.tomb .nm{line-height:1.15;overflow-wrap:anywhere;font-size:16px;padding:0 4px}
 .tomb .dt,.tomb .by{font-size:13px;font-style:italic}.tomb .tp{font-family:"Cinzel",Georgia,serif;font-weight:800;font-size:32px;color:#4a2572;text-shadow:0 1px 0 rgba(255,255,255,.3);line-height:1.1;margin:4px 0}
 .grassline{display:block;width:calc(100% + 24px);height:70px;margin:-30px -12px 0;position:relative;z-index:3}
 .sign{position:relative;margin-bottom:-6px;background:#6b4a2e;color:#f4f1f6;font-family:"Pirata One",serif;font-size:26px;padding:10px 20px;border:4px solid #0b090e;transform:rotate(-3deg)}
@@ -486,7 +486,7 @@ function lineupHTML(p){
     return `<li class="${s.dead?'dead':''}${!c?' unk':''}"><span>${esc(s.name)}</span><span>${right}</span></li>`}).join('');
   return `<ul class="picks">${li}</ul>`}
 
-const TS=['<svg class="ts" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M12 160V58Q12 30 50 3Q88 30 88 58V160Z" fill="url(#stoneFill)" stroke="#0e0b12" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M22 150V62Q22 40 50 18Q78 40 78 62V150Z" fill="none" stroke="#4d4857" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>','<svg class="ts" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M8 160V54Q8 42 20 40Q28 18 50 6Q72 18 80 40Q92 42 92 54V160Z" fill="url(#stoneFill2)" stroke="#0e0b12" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M18 150V58Q18 50 26 48Q34 30 50 20Q66 30 74 48Q82 50 82 58V150Z" fill="none" stroke="#4d4857" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>','<svg class="ts" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M24 140V40L50 4L76 40V140ZM8 160V138H92V160Z" fill="url(#stoneFill)" stroke="#0e0b12" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M32 132V44L50 18L68 44V132Z" fill="none" stroke="#4d4857" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>','<svg class="ts" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M8 160V50H16L50 14L84 50H92V160Z" fill="url(#stoneFill2)" stroke="#0e0b12" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M18 150V58H24L50 30L76 58H82V150Z" fill="none" stroke="#4d4857" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>'];
+const TS=['<svg class="ts" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M12 160V58Q12 30 50 3Q88 30 88 58V160Z" fill="url(#stoneFill)" stroke="#0e0b12" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M22 150V62Q22 40 50 18Q78 40 78 62V150Z" fill="none" stroke="#4d4857" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>','<svg class="ts" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M8 160V54Q8 42 20 40Q28 18 50 6Q72 18 80 40Q92 42 92 54V160Z" fill="url(#stoneFill2)" stroke="#0e0b12" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M18 150V58Q18 50 26 48Q34 30 50 20Q66 30 74 48Q82 50 82 58V150Z" fill="none" stroke="#4d4857" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>','<svg class="ts" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M14 140V42L50 4L86 42V140ZM4 160V138H96V160Z" fill="url(#stoneFill)" stroke="#0e0b12" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M22 132V46L50 18L78 46V132Z" fill="none" stroke="#4d4857" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>','<svg class="ts" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path d="M8 160V50H16L50 14L84 50H92V160Z" fill="url(#stoneFill2)" stroke="#0e0b12" stroke-width="3.5" vector-effect="non-scaling-stroke"/><path d="M18 150V58H24L50 30L76 58H82V150Z" fill="none" stroke="#4d4857" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>'];
 function renderYard(has,S,D){
   $('yard').hidden=!has;if(!has)return;
   const who=new Map();S.forEach(p=>p.line.forEach(s=>{const k=norm(s.name);if(!who.has(k))who.set(k,{name:s.c?s.c.name:s.name,c:s.c,by:[]});who.get(k).by.push(p.name)}));
