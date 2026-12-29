@@ -539,11 +539,12 @@ const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{retu
 const setJ=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const snap=()=>JSON.stringify({p:pickIds.map(i=>$(i).value.trim()).filter(Boolean),a:altIds.map(i=>$(i).value.trim()).filter(Boolean)});
 const snapOf=(p,a)=>JSON.stringify({p:(p||[]).map(x=>String(x).trim()).filter(Boolean),a:(a||[]).map(x=>String(x).trim()).filter(Boolean)});
-let dirty=false;
+let dirty=false,touched=false,quietInput=false;
 function showState(){const me=getJ(ME),sv=getJ(SAVED),cur=snap(),c=JSON.parse(cur),has=c.p.length+c.a.length>0,el=$('fState');
   const who=(me&&me.email)||$('fEmail').value.trim().toLowerCase();
   if(sv&&sv.email===who&&sv.snap===cur){el.className='state clean';el.textContent=`Saved: ${sv.count} of 20 picks`;dirty=false}
-  else if(has){el.className='state dirty';el.textContent='Not saved yet. Tap Save to keep them.';dirty=true}
+  else if(has&&(touched||sv)){el.className='state dirty';el.textContent='Not saved yet. Tap Save to keep them.';dirty=true}
+  else if(has){el.className='state';el.textContent='Tap Save my picks to keep these.';dirty=false}
   else{el.className='state';el.textContent='';dirty=false}}
 function applyMe(){const me=getJ(ME),on=!!(me&&me.token&&me.email);
   $('fMe').hidden=!on;$('wEmail').hidden=on;$('wSecret').hidden=on;$('fForgot').hidden=on;if(on)$('fReset').hidden=true;
@@ -551,7 +552,7 @@ function applyMe(){const me=getJ(ME),on=!!(me&&me.token&&me.email);
   showState()}
 function remember(email,name,token){if(token){setJ(ME,{email:email.toLowerCase(),name,token});$('fSecret').value=''}applyMe()}
 const myToken=email=>{const me=getJ(ME);return me&&me.token&&me.email===email.toLowerCase()?me.token:''};
-$('entry').addEventListener('input',()=>{$('fErr').textContent='';try{localStorage.setItem(DRAFT,JSON.stringify({name:$('fName').value,email:$('fEmail').value,picks:pickIds.map(i=>$(i).value),alts:altIds.map(i=>$(i).value)}))}catch{};showState()});
+$('entry').addEventListener('input',()=>{if(!quietInput)touched=true;$('fErr').textContent='';try{localStorage.setItem(DRAFT,JSON.stringify({name:$('fName').value,email:$('fEmail').value,picks:pickIds.map(i=>$(i).value),alts:altIds.map(i=>$(i).value)}))}catch{};showState()});
 window.addEventListener('beforeunload',e=>{if(dirty&&!$('entry').hidden&&Date.now()<LOCK){e.preventDefault();e.returnValue=''}});
 $('fNotMe').addEventListener('click',()=>{
   if(dirty&&!confirm('Switch to another player? Picks in the boxes that aren\'t saved will be cleared from this device.'))return;
@@ -594,7 +595,7 @@ async function loadSaved(quiet){const email=$('fEmail').value.trim(),secret=$('f
     if(hasTyped&&snap()!==incoming&&(quiet||!confirm("Replace the names in your boxes with your saved list? Names you typed but didn't save will be gone."))){
       lm.textContent=quiet?'':"Kept the names in your boxes. They aren't saved yet.";showState();return}
     $('fName').value=d.name||$('fName').value;pickIds.forEach((id,i)=>{$(id).value=(d.picks||[])[i]||''});altIds.forEach((id,i)=>{$(id).value=(d.alts||[])[i]||''});
-    $('entry').dispatchEvent(new Event('input'));const n=(d.picks||[]).filter(Boolean).length;
+    quietInput=true;$('entry').dispatchEvent(new Event('input'));quietInput=false;const n=(d.picks||[]).filter(Boolean).length;
     lm.textContent=`Loaded your ${n} saved picks. Add or swap any of them, then save.`}
   catch{lm.textContent=quiet?'':'That did not reach the vault. Check your connection and try again.'}
   finally{b.disabled=false}}
