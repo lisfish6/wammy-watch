@@ -180,6 +180,12 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 .fixes{text-align:left;margin:14px auto;max-width:640px;padding-left:20px}.fixes li{margin:4px 0}
 .mylist{text-align:left;columns:2 240px;max-width:760px;margin:16px auto;padding-left:28px}.mylist li{break-inside:avoid;margin:3px 0}.mylist small{color:var(--mute)}.mylist .bad{color:#b4235a}
 .pw{position:relative;display:block;margin-top:6px}#enter .pw input{margin-top:0;padding-right:52px}.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;min-height:40px;padding:0;border:0;border-radius:8px;justify-content:center;color:var(--mute)}.eye:hover{color:var(--acct)}#fForgot{min-height:44px}
+#enter [hidden]{display:none!important}
+.me{border:2px solid var(--acct);border-radius:10px;padding:10px 14px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.me small{color:var(--mute)}.me .linkbtn{min-height:44px}
+.savebar{position:sticky;bottom:0;z-index:10;background:var(--bg);border-top:2px solid var(--line);padding:8px 0 10px;margin-top:14px}
+.savebar .err{margin:0 0 6px;min-height:0}.sbrow{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.state{font-weight:700}.state.dirty{color:#b4235a}.state.clean{color:var(--acct)}
+:root[data-theme=dark] .state.dirty{color:#ff8fb8}@media(prefers-color-scheme:dark){.state.dirty{color:#ff8fb8}}
 .gatelist{text-align:left;max-width:640px;margin:10px auto 18px}
 .sealed{border:3px double var(--acct);border-radius:16px;padding:28px;text-align:center}.sealed h3{font-family:"Pirata One",serif;font-size:40px;font-weight:400;margin-bottom:6px}
 .linkbtn{border:0;padding:0;min-height:0;background:none;color:var(--acct);text-decoration:underline;font:inherit;cursor:pointer}
@@ -224,10 +230,11 @@ window.WAMMY_BOARD_URL = ""; /* optional: link to The Board sheet */
   <div class="sec-h"><h2>Enter the Watch</h2><p>Up to 20 picks and 5 alternates. Add or swap picks any time until Dec 31 at 11:59 PM Eastern. <button type="button" class="linkbtn" id="rOpen">Read the rules</button></p></div>
   <div id="gate" class="sealed"><h3>Before you pick</h3><p>Read the house rules. You only have to do this once.</p><ul class="rlist gatelist" id="rulesList3"></ul><button type="button" class="btn go" id="gateOk">Okay, I understand</button></div>
   <form id="entry" novalidate hidden>
+    <div id="fMe" class="me" hidden>Saving as <b id="fMeName"></b> <small id="fMeEmail"></small> <button type="button" class="linkbtn" id="fNotMe">Not you?</button></div>
     <div class="who2">
       <label for="fName">Your name<input id="fName" maxlength="40" autocomplete="nickname"></label>
-      <label for="fEmail">Email <small>only the commissioner sees it</small><input id="fEmail" type="email" maxlength="100" autocomplete="email" autocapitalize="off"></label>
-      <div><label for="fSecret">Secret word <small>pick one now, use it to come back</small></label><span class="pw"><input id="fSecret" type="password" maxlength="60" autocomplete="current-password" autocapitalize="off"><button type="button" class="eye" data-for="fSecret" aria-label="Show secret word" aria-pressed="false"></button></span></div>
+      <label for="fEmail" id="wEmail">Email <small>only the commissioner sees it</small><input id="fEmail" type="email" maxlength="100" autocomplete="email" autocapitalize="off"></label>
+      <div id="wSecret"><label for="fSecret">Secret word <small>new here? pick one. Coming back? enter the one you picked</small></label><span class="pw"><input id="fSecret" type="password" maxlength="60" autocomplete="current-password" autocapitalize="off"><button type="button" class="eye" data-for="fSecret" aria-label="Show secret word" aria-pressed="false"></button></span></div>
     </div>
     <div class="deskacts" style="margin-top:-8px"><button type="button" id="fLoad">Load my saved picks</button><button type="button" class="linkbtn" id="fForgot" aria-expanded="false" aria-controls="fReset">Forgot your secret word?</button><span class="note" id="fLoadMsg" aria-live="polite"></span></div>
     <div id="fReset" class="paste" hidden><p class="note">We'll email a 6-digit code to the email above, if it has saved picks. The code works for 30 minutes.</p>
@@ -245,9 +252,8 @@ window.WAMMY_BOARD_URL = ""; /* optional: link to The Board sheet */
     <h3 class="mini" style="margin-top:22px">Alternates <small>optional, up to 5</small></h3>
     <p class="note">We check every pick for you. Anyone under 18, already dead or impossible to find comes off your list and your next alternate goes in. If that happens, you'll get an email.</p>
     <div class="pgrid" id="fAlts"></div>
-    <p class="err" id="fErr" aria-live="polite"></p>
-    <button class="btn go" id="fSend" type="submit">Save my picks</button>
-    <p class="note">Come back any time before Dec 31 at 11:59 PM Eastern with your email and secret word to add or swap picks. Whatever you saved last counts. Nobody sees any picks until midnight Jan 1.</p>
+    <p class="note">Add or swap picks any time before Dec 31 at 11:59 PM Eastern. This device remembers you after your first save. On another phone or computer, use your email and secret word. Whatever you saved last counts. Nobody sees any picks until midnight Jan 1.</p>
+    <div class="savebar" id="saveBar"><p class="err" id="fErr" aria-live="polite"></p><div class="sbrow"><span id="fState" class="state" aria-live="polite"></span><button class="btn go" id="fSend" type="submit">Save my picks</button></div></div>
   </form>
   <div id="fDone" class="sealed" hidden><h3>Sealed in the vault.</h3><p id="fDoneMsg">See you at midnight on Jan 1.</p><p class="note" id="fCount"></p><ul class="fixes" id="fFixes"></ul><ol class="mylist" id="fList"></ol><button id="fEdit" type="button">Add or change picks</button></div>
 </div></section>
@@ -528,22 +534,46 @@ $('fPicks').innerHTML=Array.from({length:20},(_,i)=>`<label class="pk" for="p${i
 $('fAlts').innerHTML=Array.from({length:5},(_,i)=>`<label class="pk" for="a${i+1}"><span>A${i+1}</span><input id="a${i+1}" maxlength="80" autocomplete="off" aria-label="Alternate ${i+1}"></label>`).join('');
 const pickIds=Array.from({length:20},(_,i)=>'p'+(i+1)),altIds=Array.from({length:5},(_,i)=>'a'+(i+1));
 try{const d=JSON.parse(localStorage.getItem(DRAFT)||'{}');if(d.name)$('fName').value=d.name;if(d.email)$('fEmail').value=d.email;(d.picks||[]).forEach((v,i)=>{if($(pickIds[i]))$(pickIds[i]).value=v});(d.alts||[]).forEach((v,i)=>{if($(altIds[i]))$(altIds[i]).value=v})}catch{}
-$('entry').addEventListener('input',()=>{$('fErr').textContent='';try{localStorage.setItem(DRAFT,JSON.stringify({name:$('fName').value,email:$('fEmail').value,picks:pickIds.map(i=>$(i).value),alts:altIds.map(i=>$(i).value)}))}catch{}});
+const ME='wammy-me',SAVED='wammy-saved';
+const getJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
+const setJ=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const snap=()=>JSON.stringify({p:pickIds.map(i=>$(i).value.trim()).filter(Boolean),a:altIds.map(i=>$(i).value.trim()).filter(Boolean)});
+const snapOf=(p,a)=>JSON.stringify({p:(p||[]).map(x=>String(x).trim()).filter(Boolean),a:(a||[]).map(x=>String(x).trim()).filter(Boolean)});
+let dirty=false;
+function showState(){const me=getJ(ME),sv=getJ(SAVED),cur=snap(),c=JSON.parse(cur),has=c.p.length+c.a.length>0,el=$('fState');
+  const who=(me&&me.email)||$('fEmail').value.trim().toLowerCase();
+  if(sv&&sv.email===who&&sv.snap===cur){el.className='state clean';el.textContent=`Saved: ${sv.count} of 20 picks`;dirty=false}
+  else if(has){el.className='state dirty';el.textContent='Not saved yet. Tap Save to keep them.';dirty=true}
+  else{el.className='state';el.textContent='';dirty=false}}
+function applyMe(){const me=getJ(ME),on=!!(me&&me.token&&me.email);
+  $('fMe').hidden=!on;$('wEmail').hidden=on;$('wSecret').hidden=on;$('fForgot').hidden=on;if(on)$('fReset').hidden=true;
+  if(on){$('fMeName').textContent=me.name||'';$('fMeEmail').textContent=me.email;$('fEmail').value=me.email;if(!$('fName').value.trim())$('fName').value=me.name||''}
+  showState()}
+function remember(email,name,token){if(token){setJ(ME,{email:email.toLowerCase(),name,token});$('fSecret').value=''}applyMe()}
+const myToken=email=>{const me=getJ(ME);return me&&me.token&&me.email===email.toLowerCase()?me.token:''};
+$('entry').addEventListener('input',()=>{$('fErr').textContent='';try{localStorage.setItem(DRAFT,JSON.stringify({name:$('fName').value,email:$('fEmail').value,picks:pickIds.map(i=>$(i).value),alts:altIds.map(i=>$(i).value)}))}catch{};showState()});
+window.addEventListener('beforeunload',e=>{if(dirty&&!$('entry').hidden&&Date.now()<LOCK){e.preventDefault();e.returnValue=''}});
+$('fNotMe').addEventListener('click',()=>{
+  if(dirty&&!confirm('Switch to another player? Picks in the boxes that aren\'t saved will be cleared from this device.'))return;
+  setJ(ME,null);setJ(SAVED,null);try{localStorage.removeItem(DRAFT)}catch{}
+  ['fName','fEmail','fSecret'].forEach(i=>$(i).value='');pickIds.concat(altIds).forEach(i=>$(i).value='');$('fLoadMsg').textContent='';applyMe();$('fName').focus()});
 $('entry').addEventListener('submit',async e=>{e.preventDefault();
   const name=$('fName').value.trim(),email=$('fEmail').value.trim(),secret=$('fSecret').value.trim(),picks=pickIds.map(i=>$(i).value.trim()),alts=altIds.map(i=>$(i).value.trim());
   const err=(m,id)=>{$('fErr').textContent=m;if(id)$(id).focus()};
   if(!name)return err('Add your name.','fName');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err('Add your email, so we can tell you if a pick gets swapped.','fEmail');
-  if(secret.length<4)return err('Pick a secret word with at least 4 letters. You need it to come back and change your picks.','fSecret');
+  const token=myToken(email);
+  if(!token&&secret.length<4)return err('Add your secret word. New here? Pick one with at least 4 letters. Coming back? Enter the one you picked.','fSecret');
   if(!picks.some(Boolean))return err('Add at least one pick. You can add the rest later.',pickIds[0]);
   const seen=new Map();for(const [i,p] of [...picks,...alts].entries()){if(!p)continue;const k=norm(p);if(seen.has(k))return err(`"${p}" is on your list twice.`,i<20?pickIds[i]:altIds[i-20]);seen.set(k,1)}
   if(Date.now()>=LOCK)return err('Picks are locked. The Wammy Watch has begun.');
   const btn=$('fSend');btn.disabled=true;btn.textContent='Checking your picks…';
-  try{const r=await fetch(window.WAMMY_API_URL,{method:'POST',body:JSON.stringify({name,email,secret,picks,alts,website:$('fWebsite').value})});const d=await r.json();
-    if(!d.ok)return err(d.error||'That did not save. Try again.');
+  try{const r=await fetch(window.WAMMY_API_URL,{method:'POST',body:JSON.stringify({name,email,secret,token,picks,alts,website:$('fWebsite').value})});const d=await r.json();
+    if(!d.ok){if(d.needSecret){setJ(ME,null);applyMe()}return err(d.error||'That did not save. Try again.',d.needSecret?'fSecret':null)}
+    const n0=d.count||0;remember(email,d.name||name,d.token||token);setJ(SAVED,{email:email.toLowerCase(),snap:snap(),count:n0});showState();
     $('entry').hidden=true;$('fDone').hidden=false;
     const probs=d.problems||[];
-    const n=d.count||0;$('fCount').textContent=n<20?`You have ${n} of 20 picks saved. Come back with your email and secret word to add the rest before Dec 31 at 11:59 PM Eastern.`:'All 20 picks are saved. You can still swap any of them until the deadline.';
+    const n=d.count||0;$('fCount').textContent=n<20?`Saved: ${n} of 20 picks. Add the rest any time before Dec 31 at 11:59 PM Eastern. This device remembers you, so you won't need your secret word here again.`:'Saved: all 20 picks. You can still swap any of them until the deadline.';
     $('fDoneMsg').textContent=(d.updated?'Your list is updated. ':'')+(probs.length?'We checked every pick, and a few needed changes. We emailed you these notes too.':'We checked every pick, and they all passed.')+' Your lineup is below.';
     $('fFixes').innerHTML=probs.map(t=>`<li>${esc(t)}</li>`).join('');
     $('fList').innerHTML=(d.lineup||[]).map(x=>`<li${x.problem?' class="bad"':''}>${esc(x.name)}${x.problem?` <small>(${esc(x.problem)}, pick someone else)</small>`:x.desc?` <small>${esc(x.desc)}</small>`:''}</li>`).join('')+((d.altsLeft||[]).length?`<li style="list-style:none;margin-top:8px"><small>Alternates still waiting: ${d.altsLeft.map(esc).join(', ')}</small></li>`:'');
@@ -551,18 +581,26 @@ $('entry').addEventListener('submit',async e=>{e.preventDefault();
   catch{err('That did not reach the vault. Check your connection and try again.')}
   finally{btn.disabled=false;btn.textContent='Save my picks'}});
 $('fEdit').addEventListener('click',()=>{$('fDone').hidden=true;$('entry').hidden=false;$('fPicks').scrollIntoView({behavior:'smooth',block:'start'})});
-$('fLoad').addEventListener('click',async()=>{const email=$('fEmail').value.trim(),secret=$('fSecret').value.trim(),lm=$('fLoadMsg');
+async function loadSaved(quiet){const email=$('fEmail').value.trim(),secret=$('fSecret').value.trim(),lm=$('fLoadMsg'),token=myToken(email);
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){lm.textContent='Add your email first.';$('fEmail').focus();return}
-  if(secret.length<4){lm.textContent='Add your secret word first.';$('fSecret').focus();return}
+  if(!token&&secret.length<4){lm.textContent='Enter the secret word you picked first.';$('fSecret').focus();return}
   const b=$('fLoad');b.disabled=true;lm.textContent='Opening the vault…';
-  try{const d=await (await fetch(window.WAMMY_API_URL,{method:'POST',body:JSON.stringify({action:'load',email,secret})})).json();
-    if(!d.ok){lm.textContent=d.error||'That did not work. Try again.';return}
-    if(!d.found){lm.textContent='No saved picks for that email yet. Add some below and save.';return}
+  try{const d=await (await fetch(window.WAMMY_API_URL,{method:'POST',body:JSON.stringify({action:'load',email,secret,token})})).json();
+    if(!d.ok){if(d.needSecret){setJ(ME,null);applyMe()}lm.textContent=d.error||'That did not work. Try again.';return}
+    if(!d.found){lm.textContent=quiet?'':'No saved picks for that email yet. Add some below and save.';return}
+    const incoming=snapOf(d.picks,d.alts),typed=JSON.parse(snap()),hasTyped=typed.p.length+typed.a.length>0;
+    remember(email,d.name||$('fName').value.trim(),d.token||token);
+    setJ(SAVED,{email:email.toLowerCase(),snap:incoming,count:(d.picks||[]).filter(Boolean).length});
+    if(hasTyped&&snap()!==incoming&&(quiet||!confirm("Replace the names in your boxes with your saved list? Names you typed but didn't save will be gone."))){
+      lm.textContent=quiet?'':"Kept the names in your boxes. They aren't saved yet.";showState();return}
     $('fName').value=d.name||$('fName').value;pickIds.forEach((id,i)=>{$(id).value=(d.picks||[])[i]||''});altIds.forEach((id,i)=>{$(id).value=(d.alts||[])[i]||''});
-    $('entry').dispatchEvent(new Event('input'));const n=(d.picks||[]).length;
-    lm.textContent=`Loaded ${n} of 20 picks. Add or swap any of them, then save.`}
-  catch{lm.textContent='That did not reach the vault. Check your connection and try again.'}
-  finally{b.disabled=false}});
+    $('entry').dispatchEvent(new Event('input'));const n=(d.picks||[]).filter(Boolean).length;
+    lm.textContent=`Loaded your ${n} saved picks. Add or swap any of them, then save.`}
+  catch{lm.textContent=quiet?'':'That did not reach the vault. Check your connection and try again.'}
+  finally{b.disabled=false}}
+$('fLoad').addEventListener('click',()=>loadSaved(false));
+applyMe();
+{const me=getJ(ME),t=JSON.parse(snap());if(me&&me.token&&t.p.length+t.a.length===0&&window.WAMMY_API_URL&&Date.now()<LOCK)loadSaved(true)}
 const EYE='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>';
 const EYEX=EYE.replace('</svg>','<path d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>');
 document.querySelectorAll('.eye').forEach(b=>{b.innerHTML=EYE;b.addEventListener('click',()=>{const i=$(b.dataset.for),show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?EYEX:EYE;b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',(show?'Hide':'Show')+' secret word')})});
@@ -581,7 +619,7 @@ $('fDoReset').addEventListener('click',async()=>{const email=$('fEmail').value.t
   const b=$('fDoReset');b.disabled=true;m.textContent='Changing your secret word…';
   try{const d=await post({action:'reset',email,code,secret});
     if(!d.ok){m.textContent=d.error||'That did not work. Try again.';return}
-    $('fSecret').value=secret;$('fCode').value='';$('fNew').value='';$('fReset').hidden=true;$('fForgot').setAttribute('aria-expanded','false');$('fLoad').click()}
+    $('fSecret').value=secret;$('fCode').value='';$('fNew').value='';$('fReset').hidden=true;$('fForgot').setAttribute('aria-expanded','false');if(d.token)setJ(ME,{email:email.toLowerCase(),name:$('fName').value.trim(),token:d.token});loadSaved(false)}
   catch{m.textContent='That did not reach the vault. Check your connection and try again.'}finally{b.disabled=false}});
 $('fFill').addEventListener('click',()=>{
   const lines=$('fPaste').value.split(/\r?\n|;/).map(l=>l.replace(/^\s*(\d+[.)\]:-]?|[-*•])\s*/,'').replace(/^(alternates?|alts?|picks?)\s*:?\s*$/i,'').trim()).filter(Boolean);
